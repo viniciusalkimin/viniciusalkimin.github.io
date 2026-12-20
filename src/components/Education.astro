@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { education, courses } from '../data/portfolio';
+---
+
+<section class="section" id="formacao" aria-labelledby="formacao-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 — Formação</span>
+      <h2 class="section-title" id="formacao-title">Base acadêmica e aprendizado contínuo.</h2>
+    </div>
+
+    <div class="education-grid">
+      <div class="edu-list reveal">
+        {education.map((item) => (
+          <article class="edu-card">
+            <h3>{item.course}</h3>
+            <p>{item.institution}</p>
+            <span class="mono">{item.period}</span>
+          </article>
+        ))}
+      </div>
+
+      <div class="courses-panel reveal">
+        <h3 class="courses-title">
+          <Icon name="award" size={18} />
+          Cursos e certificações
+        </h3>
+        <ul class="courses-list">
+          {courses.map((course) => (
+            <li>{course}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

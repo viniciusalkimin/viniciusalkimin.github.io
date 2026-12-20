@@ -1,0 +1,20 @@
+---
+import { profile } from '../data/portfolio';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <strong>© {year} {profile.name}</strong>
+      <span>{profile.role} · {profile.specialty}</span>
+    </div>
+    <nav class="footer-links" aria-label="Links do rodapé">
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={profile.cv} download type="application/pdf">Currículo PDF</a>
+      <a href={profile.legacy} title="Versão antiga do site">Nostalgia</a>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </nav>
+  </div>
+</footer>

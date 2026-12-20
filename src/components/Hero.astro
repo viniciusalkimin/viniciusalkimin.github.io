@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { profile } from '../data/portfolio';
+import portrait from '../assets/vinicius-alkimin.webp';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          {profile.role} · {profile.specialty}
+        </span>
+
+        <h1 class="hero-title" id="hero-title">
+          Engenheiro de Software
+          <span class="accent-line">Backend Java &amp; Go</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Sou <strong>Vinícius Alkimin</strong>. Construo e modernizo aplicações backend com Java, Go e Python —
+          de microsserviços em cloud a integrações de alta criticidade.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href={profile.cv} download type="application/pdf">
+            <Icon name="download" size={18} />
+            Baixar currículo
+          </a>
+          <a class="btn btn-ghost" href="#contato">
+            <Icon name="mail" size={18} />
+            Entrar em contato
+          </a>
+          <a
+            class="icon-btn"
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub de Vinícius Alkimin"
+            title="GitHub"
+          >
+            <Icon name="github" size={18} />
+          </a>
+          <a
+            class="icon-btn"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Vinícius Alkimin"
+            title="LinkedIn"
+          >
+            <Icon name="linkedin" size={18} />
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><Icon name="map-pin" size={14} /> {profile.location}</span>
+          <span><Icon name="terminal" size={14} /> Java · Go · Python</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <div class="portrait-inner">
+            <Image
+              src={portrait}
+              alt="Foto de perfil de Vinícius Alkimin"
+              widths={[360, 540, 760]}
+              sizes="(max-width: 860px) 72vw, 380px"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+        <div class="portrait-tag" aria-hidden="true">
+          backend engineer<br />java · go · python
+        </div>
+      </div>
+    </div>
+
+    <dl class="hero-stats">
+      <div>
+        <dt class="stat-label">Em tecnologia</dt>
+        <dd class="stat-value">12<span>+</span> anos</dd>
+      </div>
+      <div>
+        <dt class="stat-label">Em backend</dt>
+        <dd class="stat-value">5<span>+</span> anos</dd>
+      </div>
+      <div>
+        <dt class="stat-label">Cloud &amp; dados</dt>
+        <dd class="stat-value">AWS<span> · </span>Azure</dd>
+      </div>
+    </dl>
+  </div>
+</section>

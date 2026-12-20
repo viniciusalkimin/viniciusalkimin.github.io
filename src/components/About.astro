@@ -1,0 +1,58 @@
+---
+import { profile } from '../data/portfolio';
+---
+
+<section class="section" id="sobre" aria-labelledby="sobre-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 — Sobre</span>
+      <h2 class="section-title" id="sobre-title">Engenharia com foco em clareza, escala e confiabilidade.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-text">
+          <p>{profile.summary}</p>
+          {profile.bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        <div class="about-facts">
+          <div class="fact-card">
+            <span class="mono">Foco</span>
+            <strong>Backend &amp; Arquitetura</strong>
+          </div>
+          <div class="fact-card">
+            <span class="mono">Cloud</span>
+            <strong>AWS · Azure · Fury</strong>
+          </div>
+          <div class="fact-card">
+            <span class="mono">Práticas</span>
+            <strong>SOLID · Observabilidade</strong>
+          </div>
+          <div class="fact-card">
+            <span class="mono">Atualmente</span>
+            <strong>Mercado Livre · Proximity Delivery</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-card reveal" aria-label="Resumo técnico em formato de código">
+        <div class="code-card-bar" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span>engineer.ts</span>
+        </div>
+        <pre><code><span class="code-comment">// perfil em uma olhada</span>
+<span class="code-key">const</span> vinicius = &#123;
+  role: <span class="code-string">"Software Engineer"</span>,
+  focus: [<span class="code-string">"Backend"</span>, <span class="code-string">"Microsserviços"</span>, <span class="code-string">"Cloud"</span>],
+  stack: [<span class="code-string">"Java"</span>, <span class="code-string">"Go"</span>, <span class="code-string">"Python"</span>],
+  architecture: [<span class="code-string">"Hexagonal"</span>, <span class="code-string">"Microsserviços"</span>, <span class="code-string">"REST"</span>],
+  cloud: [<span class="code-string">"AWS"</span>, <span class="code-string">"Azure"</span>, <span class="code-string">"Fury"</span>],
+  observability: [<span class="code-string">"Datadog"</span>, <span class="code-string">"OpenTelemetry"</span>],
+  current: <span class="code-string">"Mercado Livre · Proximity Delivery"</span>,
+  values: [<span class="code-string">"qualidade"</span>, <span class="code-string">"escalabilidade"</span>, <span class="code-string">"confiabilidade"</span>],
+&#125; <span class="code-key">as const</span>;</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

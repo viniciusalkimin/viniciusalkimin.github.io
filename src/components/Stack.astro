@@ -1,0 +1,32 @@
+---
+import { stackGroups } from '../data/portfolio';
+const pad = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="section" id="stack" aria-labelledby="stack-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 — Stack</span>
+      <h2 class="section-title" id="stack-title">Ferramentas que uso para tirar ideias do papel.</h2>
+      <p class="section-lead">
+        Tecnologias que fazem parte do meu dia a dia no desenvolvimento, evolução e sustentação de sistemas.
+      </p>
+    </div>
+
+    <div class="stack-grid">
+      {stackGroups.map((group, index) => (
+        <article class="stack-card reveal">
+          <div class="stack-card-head">
+            <span class="stack-index" aria-hidden="true">{pad(index)}</span>
+            <h3>{group.title}</h3>
+          </div>
+          <ul class="tag-list">
+            {group.items.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

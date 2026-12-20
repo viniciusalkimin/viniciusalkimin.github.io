@@ -1,0 +1,56 @@
+---
+import { experiences, earlierExperience } from '../data/portfolio';
+---
+
+<section class="section" id="experiencia" aria-labelledby="experiencia-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 — Experiência</span>
+      <h2 class="section-title" id="experiencia-title">Onde já construí e evoluí sistemas em produção.</h2>
+      <p class="section-lead">
+        Da modernização de aplicações legadas a plataformas de alta criticidade, sempre com foco em qualidade e
+        impacto real no negócio.
+      </p>
+    </div>
+
+    <div class="timeline">
+      {experiences.map((exp) => (
+        <article class:list={['exp-card', 'reveal', { 'is-current': exp.current }]}>
+          <div class="exp-side">
+            <h3 class="exp-company">
+              {exp.company}
+              {exp.current && <span class="exp-badge">Atual</span>}
+            </h3>
+            <p class="exp-role">{exp.role}</p>
+            <p class="exp-period">{exp.period}</p>
+          </div>
+          <div class="exp-body">
+            <p class="exp-summary">{exp.summary}</p>
+            <ul class="exp-highlights">
+              {exp.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <ul class="tag-list" aria-label={`Tecnologias em ${exp.company}`}>
+              {exp.stack.map((tech) => (
+                <li class="tag">{tech}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="earlier reveal">
+      <p class="earlier-title">Trajetória anterior</p>
+      <ul class="earlier-list">
+        {earlierExperience.map((item) => (
+          <li>
+            <span>{item.role} · {item.company}</span>
+            <span>{item.period}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
