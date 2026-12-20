@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página não encontrada — Vinícius Alkimin"
+  description="A página que você procura não existe ou foi movida."
+  noindex
+>
+  <main id="conteudo" class="not-found">
+    <div class="container">
+      <span class="eyebrow">404</span>
+      <h1>Página não encontrada</h1>
+      <p>O endereço que você tentou acessar não existe ou foi movido.</p>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/">Voltar para o início</a>
+        <a class="btn btn-ghost" href="/legacy/index.html">Visitar a Nostalgia</a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding-block: 4rem;
+  }
+
+  .not-found .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 34rem;
+    text-align: center;
+  }
+
+  .not-found h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .not-found p {
+    color: var(--muted);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+</style>

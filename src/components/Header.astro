@@ -1,0 +1,183 @@
+---
+import Icon from './Icon.astro';
+import { navigation, profile } from '../data/portfolio';
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#inicio" class="brand">
+      <span class="brand-mark" aria-hidden="true">VA</span>
+      <span class="brand-text">
+        <span>Vinícius Alkimin</span>
+        <small>Software Engineer</small>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      {navigation.map((item) => (
+        <a class="nav-link" href={item.href}>{item.label}</a>
+      ))}
+      <a class="nav-legacy" href={profile.legacy} title="Versão antiga do site">
+        <Icon name="history" size={13} />
+        Nostalgia
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        id="theme-toggle"
+        aria-label="Alternar tema claro e escuro"
+        title="Alternar tema"
+      >
+        <span class="theme-icon theme-icon-sun" aria-hidden="true"><Icon name="sun" size={18} /></span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true"><Icon name="moon" size={18} /></span>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn menu-toggle"
+        id="menu-toggle"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="menu-icon-open" aria-hidden="true"><Icon name="menu" size={20} /></span>
+        <span class="menu-icon-close" aria-hidden="true"><Icon name="close" size={20} /></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel">
+  {navigation.map((item) => (
+    <a class="nav-link" href={item.href}>{item.label}</a>
+  ))}
+  <a class="nav-legacy" href={profile.legacy} title="Versão antiga do site">
+    <Icon name="history" size={13} />
+    Nostalgia — Old Version
+  </a>
+</nav>
+
+<style>
+  .theme-icon {
+    display: grid;
+    place-items: center;
+  }
+
+  .theme-icon-sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='light']) .theme-icon-sun {
+    display: grid;
+  }
+
+  :global(:root[data-theme='light']) .theme-icon-moon {
+    display: none;
+  }
+
+  .menu-icon-close {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon-close {
+    display: grid;
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const themeToggle = document.getElementById('theme-toggle');
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const root = document.documentElement;
+
+  // Header elevation on scroll
+  const updateHeader = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  // Theme toggle with persistence
+  const syncThemeMeta = () => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', root.dataset.theme === 'light' ? '#f4f3ee' : '#0a0c0f');
+  };
+  syncThemeMeta();
+
+  themeToggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage unavailable */
+    }
+    syncThemeMeta();
+  });
+
+  // Mobile menu
+  const closeMenu = () => {
+    mobileNav?.classList.remove('is-open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.setAttribute('aria-label', 'Abrir menu de navegação');
+  };
+
+  const openMenu = () => {
+    mobileNav?.classList.add('is-open');
+    menuToggle?.setAttribute('aria-expanded', 'true');
+    menuToggle?.setAttribute('aria-label', 'Fechar menu de navegação');
+  };
+
+  menuToggle?.addEventListener('click', () => {
+    if (mobileNav?.classList.contains('is-open')) closeMenu();
+    else openMenu();
+  });
+
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) closeMenu();
+  });
+
+  // Active section highlight
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-desktop .nav-link'));
+  const sections = navLinks
+    .map((link) => document.querySelector<HTMLElement>(link.getAttribute('href') || ''))
+    .filter((section): section is HTMLElement => Boolean(section));
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const visibleSections = new Set<HTMLElement>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleSections.add(entry.target as HTMLElement);
+          else visibleSections.delete(entry.target as HTMLElement);
+        });
+
+        const activeSection = sections.find((section) => visibleSections.has(section));
+        navLinks.forEach((link) => {
+          link.classList.toggle(
+            'is-active',
+            activeSection !== undefined && link.getAttribute('href') === `#${activeSection.id}`,
+          );
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>
